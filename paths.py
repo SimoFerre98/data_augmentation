@@ -44,10 +44,10 @@ def get_paths(task):
 
 		'coffee': {
 			'home_dir': 'data_aug/',
-			'img_dir': 'data_aug/data/coffee/data/jpg/',
+			'img_dir': 'data_aug/data/coffee/jpg/',
 			'log_dir': 'data_aug/outputs/coffee/runs/',
 			'model_dir': 'data_aug/outputs/coffee/models/',
-			'means': 'data_aug/channel_means/channel_means_coffee_Aug-18-2024.txt',
+			'means': 'data_aug/channel_means/channel_means_coffee_Dec-02-2025.txt',
 		},
 
 		'eurosat': {

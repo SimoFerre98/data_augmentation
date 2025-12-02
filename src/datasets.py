@@ -54,17 +54,18 @@ class SatelliteDataset(Dataset):
             automated_methods = ['Auto_ImageNet', 'Auto_CIFAR', 'Auto_SVHN', 'Random', 'Trivial']
             mixing_methods = ['CutMix', 'Sat-CutMix', 'Sat-SlideMix']  # augmentation is performed in train.py
 
-            if self.augment_type[0] == 'Sat-Trivial':
+            if len(self.augment_type) > 0 and self.augment_type[0] == 'Sat-Trivial':
                 transform = sat_trivial(self.img_size, self.bands, self.means)
-            elif self.augment_type[0] == 'MoCo_aug_plus':
+            elif len(self.augment_type) > 0 and self.augment_type[0] == 'MoCo_aug_plus':
                 transform = moco_aug_plus(self.img_size, self.bands, self.means)
-            elif self.augment_type[0] in automated_methods:
+            elif len(self.augment_type) > 0 and self.augment_type[0] in automated_methods:
                 transform = automated(self.augment_type, self.task, self.bands, self.means)
-            elif self.augment_type[0] in mixing_methods:
+            elif len(self.augment_type) > 0 and self.augment_type[0] in mixing_methods:
                 transform = color_geo_transformations(['identity', 'flip', 'rotate'], self.img_type,
                                                       self.bands, self.means)
             else:
-                transform = color_geo_transformations(self.augment_type, self.img_type,
+                aug_type = self.augment_type if len(self.augment_type) > 0 else ['identity']
+                transform = color_geo_transformations(aug_type, self.img_type,
                                                       self.bands, self.means)
             img = transform(img)
 

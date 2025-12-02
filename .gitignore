@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.idea
+.vscode
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Project Specific - Data & Outputs
+data_aug/data/
+data_aug/outputs/
+data_aug/channel_means/
+labels/
+
+# Generated Plots (if saved in root)
+*.png
+!loss_curve.png
+!confusion_matrix.png
+# (The above exceptions are just examples, usually we ignore all generated pngs in root if they are artifacts)

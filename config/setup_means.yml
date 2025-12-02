@@ -1,0 +1,49 @@
+---
+model:
+  mode: 'classification'
+  task: 'coffee'
+  name: 'setup_means'
+  backbone: 'efficientnet'
+  model_fn: ''
+
+training:
+  lr: 1e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  lr_gamma:
+  epochs_start: 0
+  epochs_end: 1
+  batch_size: 64
+  shuffle: true
+  augment: false
+  augment_type: []
+  sat_num_pairs: 3
+  sat-cutmix_alpha: 0.9
+  sat-slidemix_beta: 1.0
+  num_workers: 0
+  train: false
+  val: false
+  test: false
+  save_models: false
+
+data:
+  img_type: 'rgb'
+  img_size: 64
+  img_ext: 'jpg'
+  bands: 3
+  num_classes: 2
+  labels: 'data_aug/labels/brazilian_coffee_labels.csv'
+
+eval:
+  mse: false
+  mae: false
+  r2: false
+  acc: false
+  pr: false
+  model_weights: ''
+
+preprocessing:
+  tif2npy: false
+  calc_channel_means: true
+  calc_channel_means_stdDevs: false
+  split: 'train'

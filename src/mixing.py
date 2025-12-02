@@ -133,9 +133,9 @@ class sat_cutMix(_BaseMixUpCutMix):
         # returned: [0, 0.87, 0, 0, 0, 0.13]
 
         if inpt is params["labels"]:
-            label_mixed = torch.tensor([]).cuda()
+            label_mixed = torch.tensor([]).to(inpt.device)
             for i in range(self.num_pairs):
-                lam = torch.tensor(params["lam_adjusted"][i]).cuda()
+                lam = torch.tensor(params["lam_adjusted"][i]).to(inpt.device)
                 if self.regression:
                     single = inpt * lam + inpt.roll(i+1) * (1.0 - lam)
                     label_mixed = torch.cat((label_mixed, single), 0)

@@ -76,11 +76,11 @@ batch_size = training['batch_size']
 shuffle = training['shuffle']
 num_workers = training['num_workers']
 labels_path = data['labels']
-satcutmix_alpha, satslidemix_beta = None, None
-if augment_type[0] == 'Sat-CutMix':
+satcutmix_alpha, satslidemix_beta, sat_num_pairs = None, None, None
+if len(augment_type) > 0 and augment_type[0] == 'Sat-CutMix':
 	satcutmix_alpha = training['sat-cutmix_alpha']
 	sat_num_pairs = training['sat_num_pairs']
-if augment_type[0] == 'Sat-SlideMix':
+if len(augment_type) > 0 and augment_type[0] == 'Sat-SlideMix':
 	satslidemix_beta = training['sat-slidemix_beta']
 	sat_num_pairs = training['sat_num_pairs']
 
@@ -126,7 +126,11 @@ if task == 'eurosat':
 	from src.resnet_eurosat import make_cnn
 	CNN = make_cnn(num_classes=data['num_classes'], in_channels=bands)
 else:
-	from src.resnet import make_cnn
+	backbone = config['model'].get('backbone', 'resnet')
+	if backbone == 'efficientnet':
+		from src.efficientnet import make_cnn
+	else:
+		from src.resnet import make_cnn
 	CNN = make_cnn(num_classes=data['num_classes'])  # assumed 3 input channels
 
 # define criterion
@@ -221,7 +225,7 @@ if training['train']:
 	test_loss = []
 	val_loss = []
 
-	if augment_type[0] in ['CutMix', 'Sat-CutMix', 'Sat-SlideMix']:
+	if len(augment_type) > 0 and augment_type[0] in ['CutMix', 'Sat-CutMix', 'Sat-SlideMix']:
 		mixing_method = augment_type[0]
 	else:
 		mixing_method = None
